@@ -55,13 +55,10 @@ public final class QuestSync {
         DIRTY.clear();
     }
 
-    /** Saved with the player once they have opened the quest map (the "press J" hint is gone for good). */
-    public static final String OPENED_KEY = "enplotify_quests_opened";
-
-    /** The client says the player opened the quest map. */
+    /** The client says the player opened the quest map: saved with the player in this world, kept through death. */
     public static void opened(ServerPlayer player) {
-        if (player.getPersistentData().getBooleanOr(OPENED_KEY, false)) return;
-        player.getPersistentData().putBoolean(OPENED_KEY, true);
+        if (QuestProgress.hasOpenedQuests(player)) return;
+        QuestProgress.markOpenedQuests(player);
         markDirty(player);
     }
 
@@ -86,7 +83,7 @@ public final class QuestSync {
             }
             lines.add(new LineView(line.id, line.title, stages));
         }
-        return new Payload(lines, p.current, player.getPersistentData().getBooleanOr(OPENED_KEY, false));
+        return new Payload(lines, p.current, QuestProgress.hasOpenedQuests(player));
     }
 
     public record ReqView(Component text, int value, int target, Optional<Component> description) {}

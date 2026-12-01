@@ -58,6 +58,27 @@ public final class QuestProgress {
             () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("plots"))
                     .copyOnDeath().build());
 
+    /** The player has opened the quest map in this world (the "press J" hint is gone for good). */
+    private static final Supplier<AttachmentType<Boolean>> OPENED = ATTACHMENTS.register("quests_opened",
+            () -> AttachmentType.builder(() -> Boolean.FALSE).serialize(Codec.BOOL.fieldOf("opened"))
+                    .copyOnDeath().build());
+
+    /** Older saves kept the flag in the player's persistent data, which is lost on death. */
+    private static final String OLD_OPENED_KEY = "enplotify_quests_opened";
+
+    public static boolean hasOpenedQuests(ServerPlayer player) {
+        if (player.getData(OPENED)) return true;
+        if (player.getPersistentData().getBooleanOr(OLD_OPENED_KEY, false)) {
+            player.setData(OPENED, Boolean.TRUE);
+            return true;
+        }
+        return false;
+    }
+
+    public static void markOpenedQuests(ServerPlayer player) {
+        player.setData(OPENED, Boolean.TRUE);
+    }
+
     public static boolean hasSeen(ServerPlayer player, Identifier plot) {
         return player.getData(SEEN).contains(plot.toString());
     }
