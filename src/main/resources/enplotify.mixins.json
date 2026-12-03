@@ -7,9 +7,6 @@
     "ClientInputAccessor",
     "client.CameraMixin",
     "client.GuiRenderStateMixin",
-    "client.ModListScreenMixin",
-    "client.ModListEntryMixin",
-    "client.ModListSortMixin",
     "client.MultiLineEditBoxAccessor",
     "client.MultilineTextFieldAccessor"
   ],

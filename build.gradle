@@ -24,6 +24,11 @@ repositories {
     flatDir { dirs 'compile-libs' }
 }
 dependencies {
+    // 阿秋模组核心（arqiucore）：更新提醒、模组列表双语名称等通用功能。整个嵌进本模组的 jar（Jar-in-Jar），玩家无需另装；
+    // 几个模组都带着时 NeoForge 只加载最新的一份。jar 放在 compile-libs\ 里。
+    jarJar(implementation('io.github.lwarqiu1shz:arqiucore')) {
+        version { strictly '[1.0.0,2.0.0)'; prefer '1.0.0+26.1.2NeoForge' }
+    }
     // NeoForge ships Mixin and MixinExtras at runtime; they only need to be visible at compile time.
     compileOnly 'net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7'
     // Optional Jade compat (compat/JadePlugin): only compiled against, never shipped.

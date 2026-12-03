@@ -28,3 +28,6 @@ round.properties
 
 # Local helper scripts
 tools/
+
+# Local build log
+build.log
